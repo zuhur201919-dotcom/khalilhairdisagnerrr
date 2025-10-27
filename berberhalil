@@ -30,25 +30,12 @@
         .checkbox {
             margin: 10px 0;
         }
-        .hidden {
-            display: none;
-        }
     </style>
 </head>
 <body>
 
 <div class="container">
     <h2>حياكم الله</h2>
-    <form id="adminForm" class="hidden">
-        <label for="adminName">Admin İsim:</label>
-        <input type="text" id="adminName" required placeholder="İsim giriniz">
-
-        <label for="adminPhone">Admin Telefon:</label>
-        <input type="tel" id="adminPhone" required placeholder="Telefon numarası giriniz">
-
-        <input type="submit" value="Giriş">
-    </form>
-
     <form id="registrationForm">
         <label for="name">اسم:</label>
         <input type="text" id="name" required placeholder="ادخل اسمك">
@@ -64,14 +51,23 @@
             <label for="notifications">للتسجيل، يرجى تفعيل الإشعارات</label>
         </div>
         
+        <label for="adminName">Admin İsim (Opsiyonel):</label>
+        <input type="text" id="adminName" placeholder="Admin ismi giriniz (yusuf veya halil)">
+        
+        <label for="adminPhone">Admin Telefon (Opsiyonel):</label>
+        <input type="tel" id="adminPhone" placeholder="Admin telefon numarası giriniz (0593290577 veya 0560405067)">
+        
         <input type="submit" value="تسجيل">
     </form>
 </div>
 
 <script>
-    // Admin giriş kontrolü
-    document.getElementById('adminForm').addEventListener('submit', function(event) {
+    document.getElementById('registrationForm').addEventListener('submit', function(event) {
         event.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const verificationCode = document.getElementById('verificationCode').value;
         const adminName = document.getElementById('adminName').value;
         const adminPhone = document.getElementById('adminPhone').value;
 
@@ -81,21 +77,8 @@
             alert('Admin olarak giriş yapıldı!');
             // Burada admin özelliklerini gösterebilirsin
         } else {
-            alert('Yanlış isim veya telefon numarası. Lütfen tekrar deneyin.');
+            alert('Kayıt başarılı!'); // Basit bir bildirim
         }
-    });
-
-    // Kullanıcı kaydı
-    document.getElementById('registrationForm').addEventListener('submit', function(event) {
-        event.preventDefault();
-        alert('Kayıt başarılı!'); // Basit bir bildirim
-    });
-
-    // Admin formunu göster
-    document.addEventListener('DOMContentLoaded', function() {
-        // Admin girişi için formu göster
-        const adminForm = document.getElementById('adminForm');
-        adminForm.classList.remove('hidden');
     });
 </script>
 
